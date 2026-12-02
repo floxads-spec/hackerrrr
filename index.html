@@ -1,448 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1414231367484356');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1414231367484356&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<title>WINNING CLUB | Community</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
-
-#ganesh-community,
-#ganesh-community *,
-#ganesh-community *::before,
-#ganesh-community *::after{
-  box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#ganesh-community{
-  position:relative;
-  isolation:isolate;
-  width:100%;
-  min-height:100vh;
-  min-height:100svh;
-  margin:0;
-  padding:35px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  color:#fff;
-  font-family:'Poppins',sans-serif;
-  background:
-    radial-gradient(circle at 12% 15%,rgba(255,46,166,.32),transparent 34%),
-    radial-gradient(circle at 88% 80%,rgba(85,232,255,.28),transparent 38%),
-    linear-gradient(145deg,#020208,#0c0718 50%,#111004);
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #08090d;
+    color: white;
+    overflow-x: hidden;
 }
 
-#ganesh-community .gc-orb{
-  position:absolute;
-  width:280px;
-  height:280px;
-  border-radius:50%;
-  filter:blur(70px);
-  opacity:.34;
-  pointer-events:none;
-  animation:gc-orb-move 9s ease-in-out infinite alternate;
-}
-#ganesh-community .gc-orb-one{
-  top:-140px;
-  right:-140px;
-  background:#ff2ea6;
-}
-#ganesh-community .gc-orb-two{
-  left:-140px;
-  bottom:-140px;
-  background:#55e8ff;
-  animation-delay:-4s;
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 20% 20%, #44300c55, transparent 35%),
+      radial-gradient(circle at 80% 75%, #76500c33, transparent 35%),
+      #08090d;
 }
 
-#ganesh-community .gc-grid{
-  position:absolute;
-  inset:0;
-  opacity:.09;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
-  background-size:43px 43px;
-  animation:gc-grid-move 12s linear infinite;
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: #d7a52c;
+    filter: blur(150px);
+    opacity: .13;
+    border-radius: 50%;
+    animation: move 8s infinite alternate ease-in-out;
+    z-index: -1;
 }
 
-#ganesh-community .gc-card{
-  position:relative;
-  z-index:1;
-  width:100%;
-  max-width:390px;
-  min-width:0;
-  padding:36px 17px 22px;
-  border:1px solid rgba(255,255,255,.11);
-  border-radius:27px;
-  text-align:center;
-  background:rgba(8,7,16,.88);
-  box-shadow:
-    0 25px 70px rgba(0,0,0,.48),
-    inset 0 1px 0 rgba(255,255,255,.07);
-  animation:gc-entry .8s ease-out;
+.glow.one {
+    top: 5%;
+    left: -100px;
 }
 
-@supports (backdrop-filter:blur(15px)){
-  #ganesh-community .gc-card{
-    background:rgba(8,7,16,.65);
-    backdrop-filter:blur(15px);
-  }
+.glow.two {
+    right: -100px;
+    bottom: 5%;
+    animation-delay: 2s;
 }
 
-#ganesh-community .gc-profile{
-  position:relative;
-  width:120px;
-  height:120px;
-  margin:0 auto 22px;
-  padding:4px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#00c6fb,#55e8ff,#fff);
-  box-shadow:0 0 0 8px rgba(255,255,255,.05),0 0 35px rgba(139,77,255,.35);
-  animation:gc-float 3s ease-in-out infinite;
+@keyframes move {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px,70px); }
 }
 
-#ganesh-community .gc-profile::after{
-  content:"";
-  position:absolute;
-  inset:-12px;
-  border:1px solid rgba(85,232,255,.3);
-  border-radius:50%;
-  pointer-events:none;
-  animation:gc-pulse 2s ease-out infinite;
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
 }
 
-#ganesh-community .gc-photo{
-  position:relative;
-  z-index:1;
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:none;
-  margin:0;
-  object-fit:cover;
-  object-position:center top;
-  border:4px solid #080711;
-  border-radius:50%;
+.card {
+    width: 100%;
+    max-width: 470px;
+    padding: 42px 25px;
+    text-align: center;
+    border: 1px solid #c69a3c55;
+    border-radius: 25px;
+    background: linear-gradient(145deg,#17181d,#0c0d11);
+    box-shadow: 0 20px 70px #0009;
 }
 
-#ganesh-community .gc-crown{
-  position:absolute;
-  z-index:2;
-  top:-29px;
-  left:50%;
-  transform:translateX(-50%);
-  color:#55e8ff;
-  font-size:39px;
-  line-height:1;
-  text-shadow:0 0 16px rgba(85,232,255,.8);
+.logo {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    border: 2px solid #e9bd52;
+    background: linear-gradient(145deg,#49320c,#15100a);
+    box-shadow: 0 0 35px #dba62b44;
 }
 
-#ganesh-community .gc-online{
-  position:absolute;
-  z-index:2;
-  right:7px;
-  bottom:8px;
-  width:21px;
-  height:21px;
-  border:4px solid #080711;
-  border-radius:50%;
-  background:#55e8ff;
-  box-shadow:0 0 15px rgba(85,232,255,.85);
+.logo svg {
+    width: 78px;
+    height: 78px;
 }
 
-#ganesh-community .gc-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  margin:0 0 14px;
-  padding:7px 14px;
-  border:1px solid rgba(85,232,255,.28);
-  border-radius:999px;
-  color:#ffe588;
-  background:rgba(244,197,66,.07);
-  font-size:9px;
-  font-weight:700;
-  line-height:1.5;
-  letter-spacing:1px;
-  text-transform:uppercase;
+.tag {
+    display: inline-block;
+    padding: 7px 17px;
+    border: 1px solid #d9ad48;
+    border-radius: 30px;
+    color: #e9c36b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 18px;
 }
 
-#ganesh-community .gc-dot{
-  flex:0 0 7px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#55e8ff;
-  box-shadow:0 0 11px #55e8ff;
-  animation:gc-blink 1.2s ease-in-out infinite;
+h1 {
+    font-size: clamp(35px, 8vw, 49px);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg,#fff1b8,#e7b844,#fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-#ganesh-community .gc-title{
-  margin:0 0 12px;
-  padding:0;
-  color:#fff;
-  font-family:'Poppins',sans-serif;
-  font-size:clamp(28px,8.5vw,43px);
-  font-weight:900;
-  line-height:1.12;
-  letter-spacing:-1.4px;
-  text-align:center;
-  text-transform:uppercase;
-  overflow-wrap:anywhere;
+.subtitle {
+    color: #aaaab2;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px 0 28px;
 }
 
-#ganesh-community .gc-title span{
-  display:block;
-  color:#55e8ff;
+.info {
+    padding: 16px;
+    border: 1px solid #ffffff17;
+    border-radius: 13px;
+    background: #ffffff08;
+    margin-bottom: 25px;
+    text-align: left;
 }
 
-@supports (-webkit-background-clip:text) or (background-clip:text){
-  #ganesh-community .gc-title span{
-    background:linear-gradient(90deg,#eaffff,#55e8ff,#ff4cc4);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
+.info strong {
+    color: #e8c15e;
+    font-size: 13px;
 }
 
-#ganesh-community .gc-description{
-  max-width:335px;
-  margin:0 auto 21px;
-  padding:0;
-  color:rgba(255,255,255,.68);
-  font-size:12.5px;
-  font-weight:400;
-  line-height:1.65;
+.info p {
+    color: #b8b8c0;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 6px;
 }
 
-#ganesh-community .gc-button{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  width:100%;
-  max-width:312px;
-  min-height:53px;
-  margin:0 auto;
-  padding:15px 12px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:999px;
-  color:#fff;
-  background:linear-gradient(90deg,#005bea,#00b9ef,#ff2ea6);
-  box-shadow:0 15px 38px rgba(111,53,220,.34);
-  font-family:'Poppins',sans-serif;
-  font-size:12px;
-  font-weight:700;
-  line-height:1.5;
-  letter-spacing:.3px;
-  text-align:center;
-  text-decoration:none;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:transform .3s ease,box-shadow .3s ease;
+.community-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#d29c2e,#f1d17b);
+    color: #171108;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .25s;
 }
 
-#ganesh-community .gc-button::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:-120%;
-  width:60%;
-  height:100%;
-  transform:skewX(-25deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
-  pointer-events:none;
-  animation:gc-shine 3s ease-in-out infinite;
+.community-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #dba62b44;
 }
 
-#ganesh-community .gc-button svg{
-  position:relative;
-  z-index:1;
-  flex:0 0 21px;
-  width:21px;
-  height:21px;
-}
-#ganesh-community .gc-button span{
-  position:relative;
-  z-index:1;
-}
-#ganesh-community .gc-button:focus-visible{
-  outline:3px solid #55e8ff;
-  outline-offset:5px;
-}
-#ganesh-community .gc-button:active{
-  transform:scale(.97);
+.footer {
+    margin-top: 28px;
+    color: #777780;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
-#ganesh-community .gc-notice{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  width:100%;
-  margin:19px auto 0;
-  padding:10px;
-  border:1px solid rgba(244,197,66,.14);
-  border-radius:12px;
-  color:rgba(255,255,255,.62);
-  background:rgba(255,255,255,.035);
-  text-align:left;
-  font-size:9.5px;
-  line-height:1.5;
-}
-#ganesh-community .gc-age{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 0 34px;
-  height:34px;
-  border:2px solid #55e8ff;
-  border-radius:50%;
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-}
-#ganesh-community .gc-brand{
-  margin:22px 0 0;
-  color:rgba(255,255,255,.4);
-  font-size:9px;
-  font-weight:600;
-  line-height:1.5;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-#ganesh-community .gc-brand strong{
-  color:#55e8ff;
-  font-weight:800;
-}
-
-@keyframes gc-orb-move{
-  to{transform:translate(45px,35px) scale(1.15)}
-}
-@keyframes gc-grid-move{
-  to{background-position:0 86px}
-}
-@keyframes gc-entry{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes gc-float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-7px)}
-}
-@keyframes gc-pulse{
-  from{transform:scale(.9);opacity:.78}
-  to{transform:scale(1.2);opacity:0}
-}
-@keyframes gc-blink{
-  50%{opacity:.3}
-}
-@keyframes gc-shine{
-  0%,35%{left:-120%}
-  70%,100%{left:150%}
-}
-
-@media(hover:hover){
-  #ganesh-community .gc-button:hover{
-    transform:translateY(-3px);
-    box-shadow:0 20px 48px rgba(111,53,220,.48);
-  }
-}
-
-@media(max-width:350px){
-  #ganesh-community{padding:28px 10px}
-  #ganesh-community .gc-card{padding:34px 12px 20px}
-  #ganesh-community .gc-title{font-size:28px}
-  #ganesh-community .gc-button{font-size:10.5px}
-}
-
-@media(max-height:690px){
-  #ganesh-community{padding-top:25px;padding-bottom:25px}
-  #ganesh-community .gc-profile{width:100px;height:100px}
-  #ganesh-community .gc-brand{margin-top:16px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  #ganesh-community *,
-  #ganesh-community *::before,
-  #ganesh-community *::after{
-    animation:none!important;
-    transition:none!important;
-  }
+@media(max-width:480px) {
+    .card {
+        padding: 35px 20px;
+    }
 }
 </style>
+</head>
 
-<section id="ganesh-community" aria-label="Ganesh Facts Community">
-  <div class="gc-orb gc-orb-one" aria-hidden="true"></div>
-  <div class="gc-orb gc-orb-two" aria-hidden="true"></div>
-  <div class="gc-grid" aria-hidden="true"></div>
+<body>
 
-  <div class="gc-card">
-    <div class="gc-profile">
-      <span class="gc-crown" aria-hidden="true">♛</span>
-      <img
-        class="gc-photo"
-        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;crop=faces&amp;w=500&amp;h=500&amp;q=90"
-        alt="Community profile"
-        width="120"
-        height="120"
-      >
-      <span class="gc-online" aria-hidden="true"></span>
-    </div>
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-    <div class="gc-badge">
-      <span class="gc-dot" aria-hidden="true"></span>
-      Royal VIP Community
-    </div>
+<main class="container">
+    <section class="card">
 
-    <h1 class="gc-title">
-      GANESH FACTS
-      <span>COMMUNITY</span>
-    </h1>
+        <div class="logo">
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M50 5 L88 22 L82 65 L50 94 L18 65 L12 22 Z"
+                      stroke="#F0C65D" stroke-width="4"/>
+                <path d="M50 15 L77 27 L72 60 L50 81 L28 60 L23 27 Z"
+                      fill="#D6A537"/>
+                <path d="M32 51 L44 63 L68 36"
+                      stroke="#171108" stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
 
-    <p class="gc-description">
-      Join our community for exclusive updates, announcements and premium community content.
-    </p>
+        <div class="tag">WELCOME TO OUR COMMUNITY</div>
 
-    <a
-      class="gc-button"
-      href="https://t.me/+fp1TZTrpPR1jYjM1"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M21.8 2.2c-.3-.2-.7-.3-1.1-.1L2.1 9.3c-.7.3-.8 1.2-.1 1.6l4.7 2.3 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.5-.6l3.1-16.4c.1-.4 0-.8-.3-1ZM9.3 13.5l8.4-7.4-6.5 8.3-.5 2.5-1.4-3.4Z"/>
-      </svg>
-      <span>Join Telegram Channel</span>
-    </a>
+        <h1>WINNING<br>CLUB</h1>
 
-    <div class="gc-notice">
-      <span class="gc-age">18+</span>
-      <span>
-        This community is intended only for users aged 18 years or above.
-        Please join and participate responsibly.
-      </span>
-    </div>
+        <p class="subtitle">
+            Welcome to Winning Club.
+            A community space for updates,
+            discussions and connecting with members.
+        </p>
 
-    <p class="gc-brand">Designed by <strong>FLOX ADS</strong></p>
-  </div>
-</section>
+        <div class="info">
+            <strong>18+ INFORMATION</strong>
+            <p>
+                This community information is intended
+                for adults aged 18 and above.
+                Please follow applicable laws and
+                community guidelines.
+            </p>
+        </div>
+
+        <a class="community-btn"
+           href="https://example.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            VISIT COMMUNITY
+        </a>
+
+        <div class="footer">
+            WINNING CLUB © 2026
+        </div>
+
+    </section>
+</main>
+
+</body>
+</html>
